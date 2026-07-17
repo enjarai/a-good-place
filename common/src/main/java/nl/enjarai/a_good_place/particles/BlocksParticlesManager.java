@@ -12,6 +12,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import nl.enjarai.a_good_place.AGoodPlace;
 import nl.enjarai.a_good_place.pack.AnimationParameters;
 import nl.enjarai.a_good_place.pack.AnimationsManager;
@@ -33,9 +34,9 @@ public class BlocksParticlesManager {
         AnimationParameters param = AnimationsManager.getAnimation(state, pos, level);
 
         if (param != null) {
-            Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
+            Camera camera = Minecraft.getInstance().gameRenderer.mainCamera();
 
-            if (camera.position().distanceToSqr(pos.getCenter()) <= 1024.0) {
+            if (camera.position().distanceToSqr(Vec3.atCenterOf(pos)) <= 1024.0) {
                 var p = new ConfiguredPlacingParticle(level, pos, face, player, hand, param);
 
                 var old = PARTICLES.put(pos, p);
@@ -98,7 +99,7 @@ public class BlocksParticlesManager {
     public static void submitParticles(PoseStack poseStack, SubmitNodeCollector collector, float partialTick) {
         if (PARTICLES.isEmpty()) return;
 
-        var cameraPos = Minecraft.getInstance().gameRenderer.getMainCamera().position();
+        var cameraPos = Minecraft.getInstance().gameRenderer.mainCamera().position();
         for (var p : PARTICLES.values()) {
             p.submitBlock(poseStack, cameraPos, collector, partialTick);
         }

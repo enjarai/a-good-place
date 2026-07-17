@@ -73,7 +73,7 @@ public abstract class PlacingBlockParticle extends Particle {
         movingBlockRenderState.cardinalLighting = level.cardinalLighting();
         movingBlockRenderState.lightEngine = level.getLightEngine();
 
-        collector.submitMovingBlock(poseStack, movingBlockRenderState);
+        collector.submitMovingBlock(poseStack, movingBlockRenderState, 0);
         poseStack.popPose();
     }
 

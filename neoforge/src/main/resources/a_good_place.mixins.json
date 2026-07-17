@@ -7,7 +7,6 @@
   ],
   "client": [
     "BlockBehaviorMixin",
-    "BlockMixin",
     "SectionCompilerMixin",
     "embeddium.BlockOcclusionCacheMixin",
     "embeddium.BlockRendererMixin",

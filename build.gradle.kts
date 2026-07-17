@@ -61,7 +61,7 @@ subprojects {
         forEach {
             changelog = rootProject.file("changelog.md").readText()
             versionName = "${mod.id.get()}-${mod.version.get()}-${project.name}"
-            minecraftVersions.set(listOf("26.1", "26.1.1", "26.1.2"))
+            minecraftVersions.set(listOf("26.2"))
         }
 
         maven {

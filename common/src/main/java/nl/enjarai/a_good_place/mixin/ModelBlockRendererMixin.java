@@ -1,4 +1,4 @@
-package nl.enjarai.a_good_place.mixins.fabric;
+package nl.enjarai.a_good_place.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -37,6 +37,4 @@ public abstract class ModelBlockRendererMixin {
         }
         return original.call(instance, level, state, direction, neighborPos);
     }
-
-
 }

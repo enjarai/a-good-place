@@ -8,6 +8,6 @@ common {
 
 dependencies {
 
-    modCompileOnly("curse.maven:sodium-394468:8111040")
+    modCompileOnly("curse.maven:sodium-394468:8396429")
 
 }
