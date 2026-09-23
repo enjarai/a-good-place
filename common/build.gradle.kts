@@ -3,6 +3,8 @@ plugins {
 }
 
 common {
+    //pinned so it doesnt query neoforged maven for versions
+    neoformVersion = "26.2-2"
     accessWidener()
 }
 
