@@ -9,6 +9,6 @@ fabric {
 
 dependencies {
 
-    modImplementation("curse.maven:sodium-394468:8396428")
+    modImplementation("curse.maven:sodium-394468:8888037")
 
 }

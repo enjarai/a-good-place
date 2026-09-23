@@ -108,7 +108,7 @@ public class ConfiguredPlacingParticle extends PlacingBlockParticle {
         poseStack.translate(offset.x, offset.y, offset.z);
 
         //All animations are relative to the move direciton
-        poseStack.mulPose(Axis.YP.rotation(yAngle));
+        poseStack.rotate(Axis.YP, yAngle);
 
 
         //slide
@@ -134,10 +134,10 @@ public class ConfiguredPlacingParticle extends PlacingBlockParticle {
             poseStack.translate(rotationPivot.x, rotationPivot.y, rotationPivot.z);
 
             //no clue if these arein the right order
-            poseStack.mulPose(Axis.YP.rotation((float) rotation.y));
+            poseStack.rotate(Axis.YP, (float) rotation.y);
             // another config. determines if they are rotated toward moving dir or opposite
-            poseStack.mulPose(Axis.ZP.rotation((float) rotation.z));
-            poseStack.mulPose(Axis.XP.rotation((float) rotation.x));
+            poseStack.rotate(Axis.ZP, (float) rotation.z);
+            poseStack.rotate(Axis.XP, (float) rotation.x);
 
             poseStack.translate(-rotationPivot.x, -rotationPivot.y, -rotationPivot.z);
         }
@@ -164,7 +164,7 @@ public class ConfiguredPlacingParticle extends PlacingBlockParticle {
         }
 
         //reset so block renders straight
-        poseStack.mulPose(Axis.YP.rotation(-yAngle));
+        poseStack.rotate(Axis.YP, -yAngle);
 
         poseStack.translate(-offset.x, -offset.y, -offset.z);
 

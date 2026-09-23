@@ -1,18 +1,17 @@
 package nl.enjarai.a_good_place.pack.state_tests;
 
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderSet;
-import net.minecraft.core.RegistryCodecs;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 public record MatchingBlocks(HolderSet<Block> blocks) implements BlockStatePredicate {
 
-    public static final MapCodec<MatchingBlocks> CODEC = RegistryCodecs.homogeneousList(Registries.BLOCK)
+    public static final MapCodec<MatchingBlocks> CODEC = RegistryCodecs.holderSet(Registries.BLOCK)
             .fieldOf("blocks").xmap(MatchingBlocks::new, MatchingBlocks::blocks);
 
 

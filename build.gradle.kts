@@ -1,5 +1,3 @@
-import net.darkhax.curseforgegradle.TaskPublishCurseForge
-
 plugins {
     id("com.possible-triangle.core")
     id("com.possible-triangle.common") apply false
@@ -61,7 +59,7 @@ subprojects {
         forEach {
             changelog = rootProject.file("changelog.md").readText()
             versionName = "${mod.id.get()}-${mod.version.get()}-${project.name}"
-            minecraftVersions.set(listOf("26.2"))
+            minecraftVersions.set(listOf("26.3"))
         }
 
         maven {
@@ -72,12 +70,6 @@ subprojects {
     tasks.withType<JavaCompile> {
         options.compilerArgs.addAll(listOf("-Xmaxerrs", "4000"))
         options.release.set(25)
-    }
-
-    tasks.withType<TaskPublishCurseForge>().configureEach {
-        doFirst {
-            uploadArtifacts.forEach { it.addEnvironment("Client") }
-        }
     }
 
     configure<JavaPluginExtension> {
