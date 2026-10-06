@@ -11,7 +11,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
-// we use a non-registered particle because this is a client only mod and we need to render from event anyways
 public abstract class PlacingBlockParticle extends Particle {
 
     protected final BlockPos pos;
@@ -48,8 +47,6 @@ public abstract class PlacingBlockParticle extends Particle {
         }
 
         if (this.finishedAnimation()) {
-            // un-hide so the chunk starts re-rendering, but keep rendering the particle
-            // at its final position (t=1) during extraLifeTicks to cover the re-render delay
             BlocksParticlesManager.unHideBlock(pos);
         }
 
