@@ -1,3 +1,13 @@
+buildscript {
+    repositories {
+        maven("https://maven.fabricmc.net/")
+        gradlePluginPortal()
+    }
+    dependencies {
+        classpath("net.fabricmc:fabric-loom:1.20.1")
+    }
+}
+
 plugins {
     id("com.possible-triangle.core")
     id("com.possible-triangle.common") apply false
@@ -59,7 +69,7 @@ subprojects {
         forEach {
             changelog = rootProject.file("changelog.md").readText()
             versionName = "${mod.id.get()}-${mod.version.get()}-${project.name}"
-            minecraftVersions.set(listOf("26.3"))
+            minecraftVersions.set(listOf("26.4"))
         }
 
         maven {

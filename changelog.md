@@ -1,1 +1,1 @@
-- fixed an issue with particles not disappearing corectly
+ported to 26.4

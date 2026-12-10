@@ -8,6 +8,6 @@ neoforge {
 }
 
 dependencies {
-    modCompileOnly("curse.maven:sodium-394468:8888038")
+    modCompileOnly("curse.maven:sodium-394468:10150780")
 
 }

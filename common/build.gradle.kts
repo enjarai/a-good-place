@@ -3,13 +3,12 @@ plugins {
 }
 
 common {
-    //pinned so it doesnt query neoforged maven for versions
-    neoformVersion = "26.3-1"
+    neoformVersion = "26.4-1"
     accessWidener()
 }
 
 dependencies {
 
-    modCompileOnly("curse.maven:sodium-394468:8888038")
+    modCompileOnly("curse.maven:sodium-394468:10150780")
 
 }
